@@ -4,10 +4,12 @@ import {
     useNavigate as useReactNavigate,
     Link as ReactLink,
 } from "react-router";
-import { createQueryString, CreateQueryStringOptions, parseQueryString } from "@qson/js";
-import { Location,LinkProps,Path,NavigateOptions,Obj } from "./types.ts";
+import { Obj, QSON, QSONOptions } from "@qson/js";
+import { Location,LinkProps,Path,NavigateOptions } from "./types.ts";
 
-export default function createNavigationUtils(_options:CreateQueryStringOptions = {}) {
+export default function createNavigationUtils(options:QSONOptions|QSON = {}) {
+    const qson = options instanceof QSON ? options : new QSON(options);
+
     const Link = React.forwardRef<HTMLAnchorElement,LinkProps>(
         function QSONLink(props, ref) {
             const { to, query, ...rest } = props;
@@ -56,7 +58,7 @@ export default function createNavigationUtils(_options:CreateQueryStringOptions 
         if (queryCacheKey === search) return queryCache;
 
         queryCacheKey = search;
-        queryCache = parseQueryString(search, _options);
+        queryCache = qson.parseQueryString(search);
         
         return queryCache;
     }
@@ -69,13 +71,13 @@ export default function createNavigationUtils(_options:CreateQueryStringOptions 
         } else {
             Object.assign(_to, to);
             if (to.query) {
-                const queryString = createQueryString(to.query, _options);
+                const queryString = qson.createQueryString(to.query);
                 _to.search = `?${queryString}`;
             }
         }
 
         if (options?.query) {
-            const queryString = createQueryString(options.query, _options);
+            const queryString = qson.createQueryString(options.query);
             _to.search = `?${queryString}`;
         }
 

@@ -2,27 +2,23 @@ import {
     LinkProps as ReactLinkProps,
     Location as ReactLocation,
     NavigateOptions as ReactNavigateOptions,
+    Path as ReactPath,
 } from "react-router";
+import { Obj } from "@qson/js";
 
 export interface Location<State=any> extends ReactLocation<State> {
     query:Obj;
 }
 
 export interface LinkProps extends ReactLinkProps {
-    to:string|Path;
     query?:Obj;
 }
 
-export interface Path {
-    pathname?:string;
+export interface Path extends Partial<ReactPath> {
     query?:Obj;
-    search?:string;
-    hash?:string;
 }
 
 export interface NavigateOptions extends ReactNavigateOptions {
     query?:Obj;
     hash?:string;
 }
-
-export type Obj = { [key:string]:any };

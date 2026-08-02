@@ -18,14 +18,46 @@
             "qson": "0.2"
         },
         {
-            "description": "big - 21_000_000_000_000_000_000_000",
+            "description": "Big integer is presented in scientific notation",
+            "comment": "This might differ on specific implementations",
             "data": 21000000000000000000000,
             "qson": "2.1e22"
         },
         {
-            "description": "small - 0.00_000_000_000_000_000_000_21",
+            "description": "Small decimal is presented in scientific notation",
+            "comment": "This might differ on specific implementations",
             "data": 0.0000000000000000000021,
             "qson": "2.1e-21"
+        },
+        {
+            "description": "IEEE-754 maximum safe integer value should be precise on every implementation",
+            "data": 9007199254740991,
+            "qson": "9007199254740991"
+        },
+        {
+            "description": "maximum safe integer - 1",
+            "data": 9007199254740990,
+            "qson": "9007199254740990"
+        },
+        {
+            "description": "maximum safe integer - 2",
+            "data": 9007199254740989,
+            "qson": "9007199254740989"
+        },
+        {
+            "description": "IEEE-754 minimum safe integer value should be precise on every implementation",
+            "data": -9007199254740991,
+            "qson": "-9007199254740991"
+        },
+        {
+            "description": "minimum safe integer + 1",
+            "data": -9007199254740990,
+            "qson": "-9007199254740990"
+        },
+        {
+            "description": "minimum safe integer + 2",
+            "data": -9007199254740989,
+            "qson": "-9007199254740989"
         }
     ]
 }

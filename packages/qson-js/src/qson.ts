@@ -5,14 +5,14 @@ import stringifyQSON from "./stringify-qson.ts";
 import { IsQSON, Obj, Transform } from "./types.ts";
 
 export default class QSON {
-    _options:Options;
+    _options:QSONOptions;
 
     /**
      * Create qson and query string parser and serializer functions with shared options.
      *
      * Provided methods can be destructured from the instance
      */
-    constructor(options:Options) {
+    constructor(options:QSONOptions) {
         this._options = options;
     }
 
@@ -62,7 +62,7 @@ export default class QSON {
     }
 }
 
-interface Options {
+export interface QSONOptions {
    /**
      * Filter which query keys are parsed as QSON and which as raw string.
      */

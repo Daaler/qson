@@ -41,17 +41,19 @@ Not 100% compatible with all other tools and systems. If a QSON or QSON-containi
 
 ESM:
 ```js
-import { stringifyQSON,parseQSON,createQueryString,parseQueryString } from "@qson/js";
+import { stringifyQSON,parseQSON,createQueryString,parseQueryString,QSON } from "@qson/js";
 ```
 
 TypeScript:
 ```ts
-import type { SerializerOptions,ParserOptions,CreateQueryStringOptions,ParseQueryStringOptions } from "@qson/js";
+import type {
+	SerializerOptions,ParserOptions,CreateQueryStringOptions,ParseQueryStringOptions,QSONOptions
+} from "@qson/js";
 ```
 
 CJS:
 ```js
-const { stringifyQSON,parseQSON,createQueryString,parseQueryString } = require("@qson/js");
+const { stringifyQSON,parseQSON,createQueryString,parseQueryString,QSON } = require("@qson/js");
 ```
 
 ### Core:
@@ -97,6 +99,23 @@ Takes in an object where keys are query string keys and values are any QSON (JSO
 * returns\<object>
 
 Takes in a query string (without leading '?') where values are QSON encoded or url encoded raw strings. Returns an object where keys are query string keys and values are JS data.
+
+`QSON` class
+- constructor `new QSON([options])`
+	- options\<QSONOptions>
+		- isQSON
+		- reviver\<function>
+		- replacer\<function>
+		- canonical\<boolean>
+		- maxDepth\<number>
+
+Create qson instance that provides serializer and parser functionality with persistent shared configuration (options).
+
+`QSON` instance
+- `.stringify(data)` same `stringifyQSON`
+- `.parse(text)` same `parseQSON`
+- `.createQueryString(data)` see above
+- `.parseQueryString(text)` see above
 
 ### Types:
 

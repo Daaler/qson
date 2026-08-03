@@ -8,11 +8,11 @@ export default class QSON {
     _options:QSONOptions;
 
     /**
-     * Create qson and query string parser and serializer functions with shared options.
+     * Create qson and query string parser and serializer functions with persistent shared options.
      *
      * Provided methods can be destructured from the instance
      */
-    constructor(options:QSONOptions) {
+    constructor(options:QSONOptions = {}) {
         this._options = options;
     }
 

@@ -1,3 +1,4 @@
+export { default as QSON } from "./qson.ts";
 export { default as stringifyQSON, type SerializerOptions } from "./stringify-qson.ts";
 export { default as parseQSON, type ParserOptions } from "./parse-qson.ts";
 export { default as createQueryString, type CreateQueryStringOptions } from "./create-query-string.ts";

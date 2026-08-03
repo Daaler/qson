@@ -1,36 +1,33 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { stringifyQSON, parseQSON, createQueryString } from "../src/index.ts";
+import { obj1, qson1, notCanonical1 } from "./test-values.js";
 
 describe("Smoke test", () => {
-    const original = { a: 1, hello: "hello", arr: [null, true, false, -4, "Oh &no"], obj: { world: "world", "": 1.5 } };
-    const expected = "(a:1,arr:@(null,true,false,-4,$Oh%20%26no$),hello:$hello$,obj:(:1.5,world:$world$))";
-    const notCanonical = "(a:1,hello:$hello$,arr:@(null,true,false,-4,$Oh%20%26no$),obj:(world:$world$,:1.5))";
-
     test("stringify", () => {
-        const result = stringifyQSON(original);
+        const result = stringifyQSON(obj1);
 
-        assert.strictEqual(result, expected);
+        assert.strictEqual(result, qson1);
     });
 
     test("stringify - non canonical", () => {
-        const result = stringifyQSON(original, { canonical: false });
+        const result = stringifyQSON(obj1, { canonical: false });
 
-        assert.strictEqual(result, notCanonical);
+        assert.strictEqual(result, notCanonical1);
     });
 
     test("parse", () => {
-        const obj = parseQSON(expected);
+        const obj = parseQSON(qson1);
 
-        assert.deepStrictEqual(obj, original);
+        assert.deepStrictEqual(obj, obj1);
     });
 
     test("Usage with URL class", () => {
-        const afterURL1 = new URL(`/?q=${expected}`, "http://localhost").search;
-        const qs2 = createQueryString({ q: original });
+        const afterURL1 = new URL(`/?q=${qson1}`, "http://localhost").search;
+        const qs2 = createQueryString({ q: obj1 });
         const afterURL2 = new URL(`/?${qs2}`, "http://localhost").search;
 
-        assert.strictEqual(afterURL1, `?q=${expected}`);
-        assert.strictEqual(afterURL2, `?q=${expected}`);
+        assert.strictEqual(afterURL1, `?q=${qson1}`);
+        assert.strictEqual(afterURL2, `?q=${qson1}`);
     });
 });

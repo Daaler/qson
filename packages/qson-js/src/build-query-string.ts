@@ -4,7 +4,7 @@ import serialize from "./serialize.ts";
 import { Obj, IsQSON } from "./types.ts";
 
 export default function buildQueryString(query:Obj, options:Options) {
-    const { canonical } = options;
+    const { canonical = true } = options;
     const method = canonical ? createItemsCanonical : createItems;
     const qsItems = method(query, options);
     const qs = qsItems.join("&");

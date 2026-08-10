@@ -9,6 +9,21 @@ describe("Create query string", () => {
         assert.strictEqual(result, "");
     });
 
+    test("Complex example where resulting query string should be canonical", () => {
+        const result = createQueryString({ email: "a@example.com", a: { $$slice: [1, 2], eh: true, "": "äö string" } });
+
+        assert.strictEqual(result, "a=(:$%C3%A4%C3%B6%20string$,$$slice:@(1,2),eh:true)&email=$a@example.com$");
+    });
+
+    test("Complex example with canoncial = false", () => {
+        const result = createQueryString(
+            { email: "a@example.com", a: { $$slice: [1, 2], eh: true, "": "äö string" } },
+            { canonical: false },
+        );
+
+        assert.strictEqual(result, "email=$a@example.com$&a=($$slice:@(1,2),eh:true,:$%C3%A4%C3%B6%20string$)");
+    });
+
     test("'isQSON' predicate default: always true", () => {
         const result = createQueryString({ a: "a", b: "b" });
 
